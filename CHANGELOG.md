@@ -20,9 +20,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Labels with special characters are quoted and escaped; YAML values and titles are escaped.
 - Configuration collections are written as a single YAML sequence; empty strings are skipped.
 - Samples target .NET 10; template pages (Counter, Weather, Privacy) removed.
-- Samples show a shared catalog (`MermaidSharp.Samples`) covering every diagram type and AutoDiagram, checked by `MermaidSharp.Samples.Tests`.
+- Samples show a shared catalog (`MermaidSharp.Samples`) covering every diagram type and AutoDiagram.
 - NuGet package versions are managed centrally in `src/Directory.Packages.props`.
 - Configuration and theme variable serialization share a single implementation.
+- Entity Framework 6 and Entity Framework Core tests merged into a single multi-target `MermaidSharp.EntityFrameworkCore.Tests` project; `MermaidSharp.Samples.Tests` removed.
 
 ### Fixed
 - Flowchart invisible links are written as `~~~` without an arrow head or label (Mermaid rejected `~~~>`).
