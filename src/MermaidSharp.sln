@@ -33,6 +33,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MermaidSharp.MVCWeb", "Samp
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MermaidSharp.Samples", "Samples\MermaidSharp.Samples\MermaidSharp.Samples.csproj", "{3C1F7A2E-5B8D-4E6A-9F0C-1D2E3F4A5B6C}"
 EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "EntityFramework", "EntityFramework", "{6371AC46-A9DD-4932-A06F-8CBA1D812A70}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -80,6 +82,7 @@ Global
 		HideSolutionNode = FALSE
 	EndGlobalSection
 	GlobalSection(NestedProjects) = preSolution
+		{A8CCEEA1-B4D9-644B-21E4-A3C4042394C4} = {6371AC46-A9DD-4932-A06F-8CBA1D812A70}
 		{79C7D308-B486-25AE-63D0-E4B9DF886BF4} = {59CCB380-EAA5-4E5B-A12A-DF064BC16BEE}
 		{5430DAB2-ECC7-9EF9-3699-494D09F403B9} = {59CCB380-EAA5-4E5B-A12A-DF064BC16BEE}
 		{7DE96F50-D3CF-C0B2-4062-2528253AE91A} = {59CCB380-EAA5-4E5B-A12A-DF064BC16BEE}
