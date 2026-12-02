@@ -25,6 +25,8 @@ namespace MermaidSharp.Rendering.Renderers
         private readonly ClassDiagram _diagram;
         private readonly Dictionary<string, ClassNode> _classes =
             new Dictionary<string, ClassNode>(StringComparer.Ordinal);
+        private readonly Dictionary<string, string> _classGroups =
+            new Dictionary<string, string>(StringComparer.Ordinal);
         private readonly Dictionary<string, string> _groupTitles =
             new Dictionary<string, string>(StringComparer.Ordinal);
 
@@ -43,37 +45,50 @@ namespace MermaidSharp.Rendering.Renderers
         protected override GraphLayout ComputeLayout(RenderContext context)
         {
             _classes.Clear();
+            _classGroups.Clear();
             _groupTitles.Clear();
 
             var builder = new GraphLayoutBuilder();
             var namespaces = _diagram.Namespaces.Where(n => n != null).ToList();
             for (var i = 0; i < namespaces.Count; i++)
             {
-                var classes = namespaces[i].Classes.Where(c => c != null && !_classes.ContainsKey(c.Name)).ToList();
-                if (classes.Count == 0)
+                var classes = namespaces[i].Classes.Where(c => c != null).ToList();
+                var newClasses = classes.Where(c => !_classes.ContainsKey(c.Name)).ToList();
+                if (newClasses.Count == 0)
                 {
+                    foreach (var node in classes)
+                    {
+                        MergeClass(node, null);
+                    }
+
                     continue;
                 }
 
                 var groupId = "namespace-" + i;
-                builder.AddGroup(groupId, GetGroupTitleHeight(context));
+                var titleWidth = context.MeasureText(namespaces[i].Name, context.BoldFont) + PaddingX * 2;
+                builder.AddGroup(groupId, GetGroupTitleHeight(context), titleWidth);
                 _groupTitles.Add(groupId, namespaces[i].Name);
                 foreach (var node in classes)
                 {
-                    AddClass(builder, context, node, groupId);
+                    MergeClass(node, groupId);
                 }
             }
 
             foreach (var node in _diagram.Nodes.Where(n => n != null))
             {
-                AddClass(builder, context, node, null);
+                MergeClass(node, null);
             }
 
             // Mermaid creates the classes that are only referenced by a relationship.
             foreach (var link in _diagram.Links.Where(l => l != null))
             {
-                AddClass(builder, context, new ClassNode(link.SourceNode), null);
-                AddClass(builder, context, new ClassNode(link.DestinationNode), null);
+                MergeClass(new ClassNode(link.SourceNode), null);
+                MergeClass(new ClassNode(link.DestinationNode), null);
+            }
+
+            foreach (var pair in _classes)
+            {
+                AddClass(builder, context, pair.Value, _classGroups[pair.Key]);
             }
 
             foreach (var link in _diagram.Links.Where(l => l != null))
@@ -208,11 +223,6 @@ namespace MermaidSharp.Rendering.Renderers
 
         private void AddClass(GraphLayoutBuilder builder, RenderContext context, ClassNode node, string groupId)
         {
-            if (_classes.ContainsKey(node.Name))
-            {
-                return;
-            }
-
             var properties = GetPropertyLines(node);
             var methods = GetMethodLines(node);
             var width = Math.Max(MinClassWidth, context.MeasureText(FormatTitle(node), context.BoldFont));
@@ -227,8 +237,30 @@ namespace MermaidSharp.Rendering.Renderers
                 height += GetSectionHeight(context, properties.Count) + GetSectionHeight(context, methods.Count);
             }
 
-            _classes.Add(node.Name, node);
             builder.AddNode(node.Name, new SKSize(width + PaddingX * 2, height), groupId);
+        }
+
+        private void MergeClass(ClassNode node, string groupId)
+        {
+            ClassNode existing;
+            if (!_classes.TryGetValue(node.Name, out existing))
+            {
+                _classes.Add(node.Name, node);
+                _classGroups.Add(node.Name, groupId);
+                return;
+            }
+
+            existing.Properties.AddRange(node.Properties.Where(property =>
+                property != null && !existing.Properties.Any(existingProperty =>
+                    existingProperty != null && existingProperty.ToString() == property.ToString())));
+            existing.Methods.AddRange(node.Methods.Where(method =>
+                method != null && !existing.Methods.Any(existingMethod =>
+                    existingMethod != null && existingMethod.ToString() == method.ToString())));
+
+            if (string.IsNullOrEmpty(existing.Type))
+            {
+                existing.Type = node.Type;
+            }
         }
 
         private static void DrawClass(SKCanvas canvas, RenderContext context, ClassNode node, SKRect bounds)

@@ -52,7 +52,7 @@
     <ItemGroup>
         <PackageVersion Include="AutomaticGraphLayout" Version="1.1.12" />
         <PackageVersion Include="SkiaSharp" Version="4.159.0" />
-        <PackageVersion Include="SkiaSharp.NativeAssets.Linux.NoDependencies" Version="4.159.0" />
+        <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="4.159.0" />
     </ItemGroup>
 
     <!-- Tests -->

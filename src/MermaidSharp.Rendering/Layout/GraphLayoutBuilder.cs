@@ -45,8 +45,9 @@ namespace MermaidSharp.Rendering.Layout
         /// </summary>
         /// <param name="id">Unique identifier of the group.</param>
         /// <param name="headerHeight">Height reserved at the top of the group for its title.</param>
+        /// <param name="minimumWidth">Minimum width reserved for the group title.</param>
         /// <exception cref="ArgumentException">Thrown when a group with the same identifier already exists.</exception>
-        public void AddGroup(string id, float headerHeight)
+        public void AddGroup(string id, float headerHeight, float minimumWidth = 0f)
         {
             if (_groups.ContainsKey(id))
             {
@@ -58,8 +59,8 @@ namespace MermaidSharp.Rendering.Layout
                 UserData = id,
                 RectangularBoundary = new RectangularClusterBoundary
                 {
-                    LeftMargin = GroupPadding,
-                    RightMargin = GroupPadding,
+                    LeftMargin = Math.Max(GroupPadding, minimumWidth / 2),
+                    RightMargin = Math.Max(GroupPadding, minimumWidth / 2),
                     BottomMargin = GroupPadding,
                     TopMargin = GroupPadding + headerHeight
                 },
@@ -256,40 +257,13 @@ namespace MermaidSharp.Rendering.Layout
                 }
             }
 
-            // Places the label on the middle of the path, as Mermaid does, rather than beside it.
             SKPoint? labelCenter = null;
             if (edge.Label != null)
             {
-                labelCenter = points.Count > 1 ? GetMidpoint(points) : transform(edge.Label.Center);
+                labelCenter = transform(edge.Label.Center);
             }
 
             return new EdgeRoute(points, labelCenter);
-        }
-
-        private static SKPoint GetMidpoint(IReadOnlyList<SKPoint> points)
-        {
-            var total = 0f;
-            for (var i = 1; i < points.Count; i++)
-            {
-                total += SKPoint.Distance(points[i - 1], points[i]);
-            }
-
-            var remaining = total / 2;
-            for (var i = 1; i < points.Count; i++)
-            {
-                var length = SKPoint.Distance(points[i - 1], points[i]);
-                if (length >= remaining && length > 0f)
-                {
-                    var ratio = remaining / length;
-                    return new SKPoint(
-                        points[i - 1].X + (points[i].X - points[i - 1].X) * ratio,
-                        points[i - 1].Y + (points[i].Y - points[i - 1].Y) * ratio);
-                }
-
-                remaining -= length;
-            }
-
-            return points[points.Count - 1];
         }
 
         private static IEnumerable<Point> SampleCurve(ICurve curve)

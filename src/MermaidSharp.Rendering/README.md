@@ -51,5 +51,5 @@ diagram.SavePng("diagram.png", options);
 ## Platform notes
 
 - Windows and macOS: SkiaSharp ships its native libraries, nothing else to install.
-- Linux and Docker: the package references `SkiaSharp.NativeAssets.Linux.NoDependencies`. Install at least one
-  font (for example the `fonts-dejavu-core` package), otherwise the text cannot be drawn.
+- Linux and Docker: the package uses fontconfig-enabled native assets. Install `libfontconfig1` and at least one
+  font (for example the `fonts-dejavu-core` package) so system fonts can be discovered and text can be drawn.

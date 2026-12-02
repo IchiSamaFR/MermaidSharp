@@ -416,6 +416,24 @@ namespace MermaidSharp.Rendering.Tests
         }
 
         [TestMethod]
+        public void ToPng_ScalesEmptyEntityHeight_WhenFontSizeIsLarge()
+        {
+            // Arrange
+            var diagram = new EntityRelationshipDiagram();
+            diagram.Nodes.Add(new EntityRelationNode("Entity"));
+            var options = new RenderOptions { Scale = 1f, Padding = 0f, FontSize = 200f };
+
+            // Act
+            var bytes = diagram.ToPng(options);
+
+            // Assert
+            using (var bitmap = ImageAssert.IsPng(bytes))
+            {
+                Assert.IsGreaterThan(200, bitmap.Height);
+            }
+        }
+
+        [TestMethod]
         public void ToPng_WidensImage_WhenTitleIsWiderThanDiagram()
         {
             // Arrange

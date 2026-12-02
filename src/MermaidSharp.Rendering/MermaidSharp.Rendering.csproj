@@ -21,7 +21,7 @@
     <ItemGroup>
         <PackageReference Include="AutomaticGraphLayout" />
         <PackageReference Include="SkiaSharp" />
-        <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
+        <PackageReference Include="SkiaSharp.NativeAssets.Linux" />
     </ItemGroup>
 
     <ItemGroup>

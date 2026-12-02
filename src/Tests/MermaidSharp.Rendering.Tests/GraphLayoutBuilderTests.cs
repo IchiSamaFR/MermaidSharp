@@ -125,6 +125,24 @@ namespace MermaidSharp.Rendering.Tests
         }
 
         [TestMethod]
+        public void Build_KeepsLabelCenterInsideBounds_WhenLabelIsWiderThanNodes()
+        {
+            // Arrange
+            var builder = new GraphLayoutBuilder();
+            builder.AddNode("A", new SKSize(100, 40));
+            builder.AddNode("B", new SKSize(100, 40));
+            builder.AddEdge("A", "B", new SKSize(500, 20));
+
+            // Act
+            var layout = builder.Build();
+            var labelCenter = layout.Edges.Single().LabelCenter.Value;
+
+            // Assert
+            Assert.IsTrue(labelCenter.X >= 0f && labelCenter.X <= layout.Size.Width);
+            Assert.IsTrue(labelCenter.Y >= 0f && labelCenter.Y <= layout.Size.Height);
+        }
+
+        [TestMethod]
         public void Build_SurroundsGroupNodes_WhenNodesBelongToGroup()
         {
             // Arrange

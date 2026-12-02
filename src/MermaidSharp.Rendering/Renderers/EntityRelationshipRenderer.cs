@@ -167,7 +167,7 @@ namespace MermaidSharp.Rendering.Renderers
 
             var rowCount = columns.Count(c => c != null);
             var height = rowCount == 0
-                ? EmptyEntityHeight
+                ? Math.Max(EmptyEntityHeight, GetHeaderHeight(context))
                 : GetHeaderHeight(context) + rowCount * GetRowHeight(context);
 
             _entities.Add(node.Name, node);

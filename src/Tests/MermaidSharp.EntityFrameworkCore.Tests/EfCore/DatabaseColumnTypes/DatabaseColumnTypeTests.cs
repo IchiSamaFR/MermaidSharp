@@ -175,6 +175,20 @@ namespace MermaidSharp.EntityFrameworkCore.Tests.EfCore.DatabaseColumnTypes
         }
 
         [TestMethod]
+        [DataRow("enum('a)b','c')", "enum")]
+        [DataRow("set('a\\'b)','c')", "set")]
+        [DataRow("enum('a''b)','c')", "enum")]
+        public void Normalize_RemovesQuotedValues_WhenValuesContainParenthesesOrEscapedQuotes(
+            string columnType, string expected)
+        {
+            // Act
+            var result = DatabaseColumnType.Normalize(columnType);
+
+            // Assert
+            Assert.AreEqual(expected, result);
+        }
+
+        [TestMethod]
         public void GenerateDiagram_WritesClrTypes_WhenModelIsNotRelational()
         {
             // Arrange

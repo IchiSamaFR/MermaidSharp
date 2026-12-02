@@ -139,6 +139,48 @@ namespace MermaidSharp.Rendering.Tests
         }
 
         [TestMethod]
+        public void ToSvg_MergesMembers_WhenClassIsDefinedInNamespaceAndNodes()
+        {
+            // Arrange
+            var diagram = new ClassDiagram();
+            diagram.Namespaces.Add(new ClassNamespace("Zoo", new List<ClassNode> { new ClassNode("Animal") }));
+            diagram.Nodes.Add(new ClassNode(
+                "Animal",
+                properties: new List<ClassProperty>
+                {
+                    new ClassProperty("Age", "int", ClassPropertyVisibility.Public)
+                }));
+
+            // Act
+            var svg = ImageAssert.IsSvg(diagram.ToSvg());
+
+            // Assert
+            StringAssert.Contains(ImageAssert.GetText(svg), "+int Age");
+        }
+
+        [TestMethod]
+        public void ToPng_WidensNamespace_WhenTitleIsLongerThanItsClasses()
+        {
+            // Arrange
+            var namespaceName = new string('W', 80);
+            var diagram = new ClassDiagram();
+            diagram.Namespaces.Add(new ClassNamespace(
+                namespaceName, new List<ClassNode> { new ClassNode("A") }));
+            var options = new RenderOptions { Scale = 1f, Padding = 0f };
+
+            // Act
+            var bytes = diagram.ToPng(options);
+
+            // Assert
+            using (var bitmap = ImageAssert.IsPng(bytes))
+            using (var context = new RenderContext(options))
+            {
+                Assert.IsGreaterThanOrEqualTo(
+                    (int)context.MeasureText(namespaceName, context.BoldFont), bitmap.Width);
+            }
+        }
+
+        [TestMethod]
         public void ToPng_ThrowsArgumentNullException_WhenDiagramIsNull()
         {
             // Arrange
