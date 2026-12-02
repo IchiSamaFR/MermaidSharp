@@ -62,7 +62,7 @@ namespace MermaidSharp.EntityFrameworkCore
                 options = new EntityRelationshipDiagramOptions();
 
             var entityTypes = GetEntityTypes(dbContext);
-            var schema = BuildSchema(entityTypes);
+            var schema = BuildSchema(entityTypes, options);
             return BuildEntityRelationshipDiagram(schema, options);
         }
 
@@ -102,11 +102,12 @@ namespace MermaidSharp.EntityFrameworkCore
             }
         }
 
-        private static DiagramSchema BuildSchema(List<EntityTypeContext> entityTypes)
+        private static DiagramSchema BuildSchema(List<EntityTypeContext> entityTypes,
+            EntityRelationshipDiagramOptions options)
         {
             var schema = new DiagramSchema();
             schema.Tables = entityTypes
-                .Select(BuildTable)
+                .Select(entityType => BuildTable(entityType, options))
                 .ToList();
 
             var entityTables = schema.Tables.ToDictionary(t => t.EntityType.ClrType, t => t);
@@ -140,7 +141,7 @@ namespace MermaidSharp.EntityFrameworkCore
             return schema;
         }
 
-        private static DiagramTable BuildTable(EntityTypeContext entityType)
+        private static DiagramTable BuildTable(EntityTypeContext entityType, EntityRelationshipDiagramOptions options)
         {
             var table = new DiagramTable
             {
@@ -158,7 +159,7 @@ namespace MermaidSharp.EntityFrameworkCore
                 {
                     Property = property,
                     Name = property.Name,
-                    Type = property.ClrType,
+                    TypeName = ResolveColumnType(property, options),
                     IsNullable = property.IsNullable,
                     ColumnKeyType = referenceType
                 });
@@ -177,7 +178,7 @@ namespace MermaidSharp.EntityFrameworkCore
                     {
                         Property = property,
                         Name = string.Format("{0}_{1}", navigation.Name, property.Name),
-                        Type = property.ClrType,
+                        TypeName = ResolveColumnType(property, options),
                         IsNullable = property.IsNullable,
                         ColumnKeyType = referenceType
                     });
@@ -185,6 +186,19 @@ namespace MermaidSharp.EntityFrameworkCore
             }
 
             return table;
+        }
+
+        private static string ResolveColumnType(PropertyTypeContext property, EntityRelationshipDiagramOptions options)
+        {
+#if NET8_0_OR_GREATER
+            if (options.UseDatabaseColumnTypes)
+            {
+                var databaseType = DatabaseColumnType.Resolve(property.Property);
+                if (databaseType != null)
+                    return databaseType;
+            }
+#endif
+            return property.ClrType.Name;
         }
 
         private static EntityRelationshipDiagram BuildEntityRelationshipDiagram(DiagramSchema schema, EntityRelationshipDiagramOptions options)
@@ -228,7 +242,7 @@ namespace MermaidSharp.EntityFrameworkCore
             {
                 var erColumn = new EntityRelationColumn(
                     column.Name,
-                    column.Type.Name,
+                    column.TypeName,
                     options.IncludeColumnKeyTypes ? column.ColumnKeyType : RelationConstraintType.None,
                     options.IncludeColumnComments ? column.Property.Description : string.Empty
                 );

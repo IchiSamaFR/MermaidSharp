@@ -2,7 +2,8 @@
 
     <!--
         Mirrors MermaidSharp.EntityFrameworkCore: net48 runs the Entity Framework 6 tests (Ef6 folder),
-        net8.0 / net10.0 run the Entity Framework Core tests (EfCore folder).
+        net8.0 / net10.0 run the Entity Framework Core tests (EfCore folder),
+        including the database column type tests run on each database provider (EfCore/DatabaseColumnTypes).
     -->
     <PropertyGroup>
         <TargetFrameworks>net48;net8.0;net10.0</TargetFrameworks>
@@ -39,6 +40,13 @@
         <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
         <PackageReference Include="Microsoft.EntityFrameworkCore" />
         <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+        <PackageReference Include="MySql.EntityFrameworkCore" />
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+        <PackageReference Include="Oracle.EntityFrameworkCore" />
+        <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" />
+        <PackageReference Include="System.Security.Cryptography.Pkcs" />
         <Compile Remove="Ef6\**" />
     </ItemGroup>
 

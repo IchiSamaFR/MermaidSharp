@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `EntityRelationshipDiagramOptions.UseDatabaseColumnTypes` (EF Core): entity relationship diagrams show the database column types of any relational provider (SQL Server, MySQL, PostgreSQL, Oracle, SQLite, ...).
 - .NET 10 target framework for all libraries (EF Core 10 dependency on `net10.0`).
 - `GitGraph.CurrentBranch` property.
 - MIT `LICENSE` file, `CHANGELOG.md`, `.editorconfig` and `.gitattributes`.
