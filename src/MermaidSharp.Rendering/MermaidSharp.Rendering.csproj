@@ -1,0 +1,31 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFrameworks>net48;net8.0;net10.0</TargetFrameworks>
+    </PropertyGroup>
+
+    <PropertyGroup>
+        <IsPackable>true</IsPackable>
+        <PackageDescription>MermaidSharp.Rendering is a .NET extension for MermaidSharp that exports diagrams to PNG and SVG images natively, without a browser, Node.js or network access.</PackageDescription>
+        <PackageTags>$(PackageTags);png;svg;rendering</PackageTags>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <None Include="README.md" Pack="true" PackagePath="\" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <InternalsVisibleTo Include="MermaidSharp.Tests" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="AutomaticGraphLayout" />
+        <PackageReference Include="SkiaSharp" />
+        <PackageReference Include="SkiaSharp.NativeAssets.Linux.NoDependencies" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\MermaidSharp\MermaidSharp.csproj" />
+    </ItemGroup>
+
+</Project>

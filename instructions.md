@@ -270,12 +270,13 @@ dotnet test src/MermaidSharp.sln
     │   ├── MermaidSharp/                                 # Core library (net48 / net8.0 / net10.0)
     │   ├── MermaidSharp.AutoDiagram/                     # Reflection-based diagrams (net48 / net8.0 / net10.0)
     │   ├── MermaidSharp.EntityFrameworkCore/             # EF6 (net48) and EF Core (net8.0 / net10.0) diagrams
+    │   ├── MermaidSharp.Rendering/                       # Native PNG / SVG export (net48 / net8.0 / net10.0)
     │   ├── Samples/
     │   │   ├── MermaidSharp.Samples/                     # Shared catalog of sample diagrams (net10.0)
     │   │   ├── MermaidSharp.MVCWeb/                      # Sample MVC app (net10.0)
     │   │   └── MermaidSharp.BlazorApp/                   # Sample Blazor app (net10.0)
     │   ├── Tests/
-    │   │   ├── MermaidSharp.Tests/                       # Core library tests
+    │   │   ├── MermaidSharp.Tests/                       # Core library and rendering tests
     │   │   ├── MermaidSharp.AutoDiagram.Tests/           # AutoDiagram tests
     │   │   ├── MermaidSharp.AutoDiagram.Tests.Models/    # Models used by AutoDiagram tests
     │   │   └── MermaidSharp.EntityFrameworkCore.Tests/   # EF6 (net48, Ef6/) and EF Core (net8.0 / net10.0, EfCore/) tests

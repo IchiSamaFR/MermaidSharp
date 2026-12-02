@@ -20,5 +20,6 @@
 
     <ItemGroup>
         <ProjectReference Include="..\..\MermaidSharp\MermaidSharp.csproj" />
+        <ProjectReference Include="..\..\MermaidSharp.Rendering\MermaidSharp.Rendering.csproj" />
     </ItemGroup>
 </Project>

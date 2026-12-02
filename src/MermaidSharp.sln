@@ -19,6 +19,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MermaidSharp.EntityFramewor
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Tests", "Tests", "{59CCB380-EAA5-4E5B-A12A-DF064BC16BEE}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MermaidSharp.Rendering", "MermaidSharp.Rendering\MermaidSharp.Rendering.csproj", "{04D514BE-A079-49A9-88A8-B35CF1634224}"
+EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MermaidSharp.AutoDiagram", "MermaidSharp.AutoDiagram\MermaidSharp.AutoDiagram.csproj", "{83ED7509-2B49-4AE3-8E86-F4EE66F40010}"
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MermaidSharp.AutoDiagram.Tests", "Tests\MermaidSharp.AutoDiagram.Tests\MermaidSharp.AutoDiagram.Tests.csproj", "{79C7D308-B486-25AE-63D0-E4B9DF886BF4}"
@@ -53,6 +55,10 @@ Global
 		{83ED7509-2B49-4AE3-8E86-F4EE66F40010}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{83ED7509-2B49-4AE3-8E86-F4EE66F40010}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{83ED7509-2B49-4AE3-8E86-F4EE66F40010}.Release|Any CPU.Build.0 = Release|Any CPU
+		{04D514BE-A079-49A9-88A8-B35CF1634224}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{04D514BE-A079-49A9-88A8-B35CF1634224}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{04D514BE-A079-49A9-88A8-B35CF1634224}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{04D514BE-A079-49A9-88A8-B35CF1634224}.Release|Any CPU.Build.0 = Release|Any CPU
 		{79C7D308-B486-25AE-63D0-E4B9DF886BF4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{79C7D308-B486-25AE-63D0-E4B9DF886BF4}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{79C7D308-B486-25AE-63D0-E4B9DF886BF4}.Release|Any CPU.ActiveCfg = Release|Any CPU
