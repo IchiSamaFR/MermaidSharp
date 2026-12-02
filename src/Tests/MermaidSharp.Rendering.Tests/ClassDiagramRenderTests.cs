@@ -2,13 +2,16 @@ using MermaidSharp.Diagrams;
 using MermaidSharp.Enums;
 using MermaidSharp.Models;
 using MermaidSharp.Rendering;
+using MermaidSharp.Rendering.Options;
 using MermaidSharp.Rendering.Renderers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
+using SkiaSharp;
 using System;
 using System.Collections.Generic;
+using System.IO;
 using System.Linq;
 
-namespace MermaidSharp.Tests.Rendering
+namespace MermaidSharp.Rendering.Tests
 {
     [TestClass]
     public class ClassDiagramRenderTests
@@ -143,6 +146,178 @@ namespace MermaidSharp.Tests.Rendering
 
             // Act & Assert
             Assert.ThrowsExactly<ArgumentNullException>(() => diagram.ToPng());
+        }
+
+        [TestMethod]
+        public void ToPng_DrawsGroup_WhenNamespaceHasClasses()
+        {
+            // Arrange
+            var groupFill = new SKColor(0x00, 0xC0, 0xC0);
+            var options = new RenderOptions { Scale = 1f, Theme = new RenderTheme { GroupFillColor = "#00C0C0" } };
+            var withoutNamespace = new ClassDiagram();
+            withoutNamespace.Nodes.Add(new ClassNode("Animal"));
+
+            // Act
+            var withGroup = CreateDiagram().ToPng(options);
+            var withoutGroup = withoutNamespace.ToPng(options);
+
+            // Assert
+            using (var withGroupBitmap = ImageAssert.IsPng(withGroup))
+            using (var withoutGroupBitmap = ImageAssert.IsPng(withoutGroup))
+            {
+                Assert.IsGreaterThan(0, ImageAssert.CountPixels(withGroupBitmap, groupFill));
+                Assert.AreEqual(0, ImageAssert.CountPixels(withoutGroupBitmap, groupFill));
+            }
+        }
+
+        [TestMethod]
+        public void ToSvg_SkipsNamespace_WhenNamespaceHasNoClass()
+        {
+            // Arrange
+            var diagram = new ClassDiagram();
+            diagram.Namespaces.Add(new ClassNamespace("Empty"));
+            diagram.Nodes.Add(new ClassNode("Animal"));
+
+            // Act
+            var svg = ImageAssert.IsSvg(diagram.ToSvg());
+
+            // Assert
+            Assert.DoesNotContain("Empty", ImageAssert.GetText(svg));
+        }
+
+        [TestMethod]
+        public void ToPng_FillsCompositionDiamond_WhileAggregationDiamondIsHollow()
+        {
+            // Arrange
+            var lineColor = new SKColor(0xC0, 0x00, 0x00);
+            var options = new RenderOptions { Scale = 2f, Theme = new RenderTheme { LineColor = "#C00000" } };
+            var composition = new ClassDiagram();
+            composition.Links.Add(new ClassLink("Car", "Wheel", ClassLinkType.Composition));
+            var aggregation = new ClassDiagram();
+            aggregation.Links.Add(new ClassLink("Car", "Wheel", ClassLinkType.Aggregation));
+
+            // Act
+            var compositionBytes = composition.ToPng(options);
+            var aggregationBytes = aggregation.ToPng(options);
+
+            // Assert
+            using (var compositionBitmap = ImageAssert.IsPng(compositionBytes))
+            using (var aggregationBitmap = ImageAssert.IsPng(aggregationBytes))
+            {
+                Assert.IsGreaterThan(
+                    ImageAssert.CountPixels(aggregationBitmap, lineColor),
+                    ImageAssert.CountPixels(compositionBitmap, lineColor));
+            }
+        }
+
+        [TestMethod]
+        public void ToPng_ReturnsLargerImage_WhenClassHasMembers()
+        {
+            // Arrange
+            var options = new RenderOptions { Scale = 1f };
+            var empty = new ClassDiagram();
+            empty.Nodes.Add(new ClassNode("Animal"));
+            var withMembers = new ClassDiagram();
+            withMembers.Nodes.Add(new ClassNode(
+                "Animal",
+                properties: new List<ClassProperty> { new ClassProperty("Age", "int", ClassPropertyVisibility.Public) },
+                methods: new List<ClassMethod> { new ClassMethod("IsMammal", "bool") }));
+
+            // Act
+            var emptyBytes = empty.ToPng(options);
+            var withMembersBytes = withMembers.ToPng(options);
+
+            // Assert
+            using (var emptyBitmap = ImageAssert.IsPng(emptyBytes))
+            using (var withMembersBitmap = ImageAssert.IsPng(withMembersBytes))
+            {
+                Assert.IsGreaterThan(emptyBitmap.Height, withMembersBitmap.Height);
+            }
+        }
+
+        [TestMethod]
+        public void SavePng_WritesPngFile_WhenPathIsValid()
+        {
+            // Arrange
+            var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".png");
+
+            try
+            {
+                // Act
+                CreateDiagram().SavePng(path);
+
+                // Assert
+                ImageAssert.IsPng(File.ReadAllBytes(path)).Dispose();
+            }
+            finally
+            {
+                File.Delete(path);
+            }
+        }
+
+        [TestMethod]
+        public void SaveSvg_WritesSvgFile_WhenPathIsValid()
+        {
+            // Arrange
+            var path = Path.Combine(Path.GetTempPath(), Guid.NewGuid().ToString("N") + ".svg");
+
+            try
+            {
+                // Act
+                CreateDiagram().SaveSvg(path);
+
+                // Assert
+                StringAssert.Contains(ImageAssert.GetText(ImageAssert.IsSvg(File.ReadAllText(path))), "Animal");
+            }
+            finally
+            {
+                File.Delete(path);
+            }
+        }
+
+        [TestMethod]
+        public void WritePng_ThrowsArgumentNullException_WhenStreamIsNull()
+        {
+            // Act & Assert
+            Assert.ThrowsExactly<ArgumentNullException>(() => CreateDiagram().WritePng(null));
+        }
+
+        [TestMethod]
+        public void WriteSvg_WritesSvgToStream_WhenStreamIsWritable()
+        {
+            // Arrange
+            using (var stream = new MemoryStream())
+            {
+                // Act
+                CreateDiagram().WriteSvg(stream);
+
+                // Assert
+                ImageAssert.IsSvg(System.Text.Encoding.UTF8.GetString(stream.ToArray()));
+            }
+        }
+
+        [TestMethod]
+        public void FormatMethod_OmitsReturnType_WhenReturnTypeIsEmpty()
+        {
+            // Arrange
+            var method = new ClassMethod("Swim", visibility: ClassPropertyVisibility.Private);
+
+            // Act
+            var result = ClassDiagramRenderer.FormatMethod(method);
+
+            // Assert
+            Assert.AreEqual("-Swim()", result);
+        }
+
+        [TestMethod]
+        public void FormatProperty_OmitsType_WhenTypeIsEmpty()
+        {
+            // Act
+            var result = ClassDiagramRenderer.FormatProperty(
+                new ClassProperty("Name", string.Empty, ClassPropertyVisibility.None));
+
+            // Assert
+            Assert.AreEqual("Name", result);
         }
 
         [TestMethod]

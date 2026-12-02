@@ -15,7 +15,7 @@
     </ItemGroup>
 
     <ItemGroup>
-        <InternalsVisibleTo Include="MermaidSharp.Tests" />
+        <InternalsVisibleTo Include="MermaidSharp.Rendering.Tests" />
     </ItemGroup>
 
     <ItemGroup>

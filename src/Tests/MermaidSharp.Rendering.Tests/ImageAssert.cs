@@ -3,7 +3,7 @@ using SkiaSharp;
 using System.Linq;
 using System.Xml.Linq;
 
-namespace MermaidSharp.Tests.Rendering
+namespace MermaidSharp.Rendering.Tests
 {
     /// <summary>
     /// Provides assertions and helpers for the images produced by the rendering extensions.
@@ -26,6 +26,29 @@ namespace MermaidSharp.Tests.Rendering
             var bitmap = SKBitmap.Decode(bytes);
             Assert.IsNotNull(bitmap, "The PNG image cannot be decoded.");
             return bitmap;
+        }
+
+        /// <summary>
+        /// Counts the pixels of an image that have exactly the specified color.
+        /// </summary>
+        /// <param name="bitmap">Image to inspect.</param>
+        /// <param name="color">Color to count.</param>
+        /// <returns>The number of matching pixels.</returns>
+        public static int CountPixels(SKBitmap bitmap, SKColor color)
+        {
+            var count = 0;
+            for (var y = 0; y < bitmap.Height; y++)
+            {
+                for (var x = 0; x < bitmap.Width; x++)
+                {
+                    if (bitmap.GetPixel(x, y) == color)
+                    {
+                        count++;
+                    }
+                }
+            }
+
+            return count;
         }
 
         /// <summary>

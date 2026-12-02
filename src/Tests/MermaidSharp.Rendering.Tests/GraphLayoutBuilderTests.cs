@@ -4,7 +4,7 @@ using SkiaSharp;
 using System;
 using System.Linq;
 
-namespace MermaidSharp.Tests.Rendering
+namespace MermaidSharp.Rendering.Tests
 {
     [TestClass]
     public class GraphLayoutBuilderTests

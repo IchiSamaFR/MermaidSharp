@@ -2,6 +2,7 @@ using MermaidSharp.Diagrams;
 using MermaidSharp.Enums;
 using MermaidSharp.Models;
 using MermaidSharp.Rendering;
+using MermaidSharp.Rendering.Drawing;
 using MermaidSharp.Rendering.Options;
 using MermaidSharp.Rendering.Renderers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -10,7 +11,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 
-namespace MermaidSharp.Tests.Rendering
+namespace MermaidSharp.Rendering.Tests
 {
     [TestClass]
     public class EntityRelationshipRenderTests
@@ -273,6 +274,179 @@ namespace MermaidSharp.Tests.Rendering
                 // Assert
                 ImageAssert.IsPng(stream.ToArray()).Dispose();
             }
+        }
+
+        [TestMethod]
+        public void WriteSvg_ThrowsArgumentNullException_WhenStreamIsNull()
+        {
+            // Act & Assert
+            Assert.ThrowsExactly<ArgumentNullException>(() => CreateDiagram().WriteSvg(null));
+        }
+
+        [TestMethod]
+        public void SaveSvg_ThrowsArgumentNullException_WhenPathIsNull()
+        {
+            // Act & Assert
+            Assert.ThrowsExactly<ArgumentNullException>(() => CreateDiagram().SaveSvg(null));
+        }
+
+        [TestMethod]
+        [DataRow(RelationLinkType.ExactlyOne, RelationLinkType.ExactlyOne)]
+        [DataRow(RelationLinkType.ZeroOrOne, RelationLinkType.ZeroOrMore)]
+        [DataRow(RelationLinkType.OneOrMore, RelationLinkType.ZeroOrOne)]
+        [DataRow(RelationLinkType.ZeroOrMore, RelationLinkType.OneOrMore)]
+        public void ToPng_ReturnsImage_ForEveryCardinality(RelationLinkType source, RelationLinkType destination)
+        {
+            // Arrange
+            var diagram = new EntityRelationshipDiagram();
+            diagram.Links.Add(new EntityRelationLink("A", "B", source, destination));
+
+            // Act
+            var bytes = diagram.ToPng();
+
+            // Assert
+            ImageAssert.IsPng(bytes).Dispose();
+        }
+
+        [TestMethod]
+        public void ToPng_ReturnsImage_WhenLinkIsSelfReferencing()
+        {
+            // Arrange
+            var diagram = new EntityRelationshipDiagram();
+            diagram.Links.Add(new EntityRelationLink(
+                "Employee", "Employee", RelationLinkType.ZeroOrMore, RelationLinkType.ZeroOrOne, "manages"));
+
+            // Act
+            var bytes = diagram.ToPng();
+
+            // Assert
+            ImageAssert.IsPng(bytes).Dispose();
+        }
+
+        [TestMethod]
+        public void ToPng_ReturnsImage_WhenColumnsAreNull()
+        {
+            // Arrange
+            var diagram = new EntityRelationshipDiagram();
+            diagram.Nodes.Add(new EntityRelationNode("Customer") { Columns = null });
+
+            // Act
+            var bytes = diagram.ToPng();
+
+            // Assert
+            ImageAssert.IsPng(bytes).Dispose();
+        }
+
+        [TestMethod]
+        public void ToPng_FillsEntityHeader_WithNodeFillColor()
+        {
+            // Arrange
+            var fill = new SKColor(0x00, 0xC0, 0x00);
+            var options = new RenderOptions { Scale = 1f, Theme = new RenderTheme { NodeFillColor = "#00C000" } };
+
+            // Act
+            var bytes = CreateDiagram().ToPng(options);
+
+            // Assert
+            using (var bitmap = ImageAssert.IsPng(bytes))
+            {
+                Assert.IsGreaterThan(0, ImageAssert.CountPixels(bitmap, fill));
+            }
+        }
+
+        [TestMethod]
+        public void ToPng_AlternatesRowColors_WhenEntityHasSeveralColumns()
+        {
+            // Arrange
+            var evenFill = new SKColor(0xC0, 0x00, 0x00);
+            var options = new RenderOptions { Scale = 1f, Theme = new RenderTheme { RowEvenFillColor = "#C00000" } };
+            var oneColumn = new EntityRelationshipDiagram();
+            oneColumn.Nodes.Add(new EntityRelationNode(
+                "Customer", columns: new List<EntityRelationColumn> { new EntityRelationColumn("Id", "int") }));
+
+            // Act
+            var withOneColumn = oneColumn.ToPng(options);
+            var withTwoColumns = CreateDiagram().ToPng(options);
+
+            // Assert
+            using (var oneColumnBitmap = ImageAssert.IsPng(withOneColumn))
+            using (var twoColumnsBitmap = ImageAssert.IsPng(withTwoColumns))
+            {
+                Assert.AreEqual(0, ImageAssert.CountPixels(oneColumnBitmap, evenFill));
+                Assert.IsGreaterThan(0, ImageAssert.CountPixels(twoColumnsBitmap, evenFill));
+            }
+        }
+
+        [TestMethod]
+        public void ToPng_AddsPaddingOnEachSide_WhenPaddingIsSet()
+        {
+            // Arrange
+            var diagram = CreateDiagram();
+
+            // Act
+            var withoutPadding = diagram.ToPng(new RenderOptions { Scale = 1f, Padding = 0f });
+            var withPadding = diagram.ToPng(new RenderOptions { Scale = 1f, Padding = 50f });
+
+            // Assert
+            using (var withoutPaddingBitmap = ImageAssert.IsPng(withoutPadding))
+            using (var withPaddingBitmap = ImageAssert.IsPng(withPadding))
+            {
+                Assert.AreEqual(withoutPaddingBitmap.Width + 100, withPaddingBitmap.Width, 1);
+                Assert.AreEqual(withoutPaddingBitmap.Height + 100, withPaddingBitmap.Height, 1);
+            }
+        }
+
+        [TestMethod]
+        public void ToPng_ReturnsLargerImage_WhenFontSizeIsLarger()
+        {
+            // Arrange
+            var diagram = CreateDiagram();
+
+            // Act
+            var small = diagram.ToPng(new RenderOptions { Scale = 1f, FontSize = 10f });
+            var large = diagram.ToPng(new RenderOptions { Scale = 1f, FontSize = 24f });
+
+            // Assert
+            using (var smallBitmap = ImageAssert.IsPng(small))
+            using (var largeBitmap = ImageAssert.IsPng(large))
+            {
+                Assert.IsGreaterThan(smallBitmap.Width, largeBitmap.Width);
+                Assert.IsGreaterThan(smallBitmap.Height, largeBitmap.Height);
+            }
+        }
+
+        [TestMethod]
+        public void ToPng_WidensImage_WhenTitleIsWiderThanDiagram()
+        {
+            // Arrange
+            var diagram = new EntityRelationshipDiagram(new string('W', 80));
+            diagram.Nodes.Add(new EntityRelationNode("A"));
+            var options = new RenderOptions { Scale = 1f };
+
+            // Act
+            var bytes = diagram.ToPng(options);
+
+            // Assert
+            using (var bitmap = ImageAssert.IsPng(bytes))
+            using (var context = new RenderContext(options))
+            {
+                var titleWidth = context.MeasureText(diagram.Title, context.TitleFont);
+                Assert.IsGreaterThanOrEqualTo((int)titleWidth, bitmap.Width);
+            }
+        }
+
+        [TestMethod]
+        public void ToPng_ReturnsSameBytes_WhenCalledTwice()
+        {
+            // Arrange
+            var diagram = CreateDiagram();
+
+            // Act
+            var first = diagram.ToPng();
+            var second = diagram.ToPng();
+
+            // Assert
+            CollectionAssert.AreEqual(first, second);
         }
 
         [TestMethod]
