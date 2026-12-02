@@ -2,6 +2,7 @@ using MermaidSharp.Diagrams;
 using MermaidSharp.Enums;
 using MermaidSharp.Models;
 using MermaidSharp.Rendering;
+using MermaidSharp.Rendering.Drawing;
 using MermaidSharp.Rendering.Options;
 using MermaidSharp.Rendering.Renderers;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
@@ -405,6 +406,51 @@ namespace MermaidSharp.Rendering.Tests
 
             // Assert
             Assert.AreEqual("+Find(int id, name) User", result);
+        }
+
+        [TestMethod]
+        public void ToPng_RendersLargeDiagram_WithManyClassesAndMembers()
+        {
+            // Arrange
+            var options = new RenderOptions { Scale = 1f };
+            var diagram = new ClassDiagram();
+
+            const int classCount = 60;
+            for (int i = 0; i < classCount; i++)
+            {
+                // Nombre de membres variable : 0 à 24 propriétés, 0 à 14 méthodes
+                var properties = new List<ClassProperty>();
+                for (int p = 0; p < i % 25; p++)
+                {
+                    properties.Add(new ClassProperty("Property" + p, p % 2 == 0 ? "int" : "Dictionary<string, List<int>>", ClassPropertyVisibility.Public));
+                }
+
+                var methods = new List<ClassMethod>();
+                for (int m = 0; m < i % 15; m++)
+                {
+                    methods.Add(new ClassMethod("Method" + m, m % 2 == 0 ? "bool" : "Task<IEnumerable<string>>"));
+                }
+
+                // Noms courts, longs, avec caractères spéciaux
+                string name = i % 10 == 0
+                    ? "AVeryLongClassNameThatShouldStressTextMeasurementAndNodeWidth_" + i
+                    : i % 7 == 0
+                        ? "Générique<T" + i + ">"
+                        : "Class" + i;
+
+                diagram.Nodes.Add(new ClassNode(name, properties: properties, methods: methods));
+            }
+
+            // Act
+            var bytes = diagram.ToPng(options);
+            File.WriteAllBytes("large.png", bytes);
+
+            // Assert
+            using (var bitmap = ImageAssert.IsPng(bytes))
+            {
+                Assert.IsGreaterThan(0, bitmap.Width);
+                Assert.IsGreaterThan(0, bitmap.Height);
+            }
         }
     }
 }
