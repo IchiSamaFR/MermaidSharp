@@ -27,4 +27,8 @@
         <ProjectReference Include="..\MermaidSharp\MermaidSharp.csproj" />
     </ItemGroup>
 
+    <ItemGroup>
+        <InternalsVisibleTo Include="MermaidSharp.EntityFrameworkCore.Tests" />
+    </ItemGroup>
+
 </Project>

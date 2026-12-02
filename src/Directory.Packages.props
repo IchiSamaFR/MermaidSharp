@@ -48,6 +48,13 @@
         <PackageVersion Include="System.Security.Cryptography.Pkcs" Version="10.0.14" />
     </ItemGroup>
 
+    <!-- Rendering -->
+    <ItemGroup>
+        <PackageVersion Include="AutomaticGraphLayout" Version="1.1.12" />
+        <PackageVersion Include="SkiaSharp" Version="4.159.0" />
+        <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="4.159.0" />
+    </ItemGroup>
+
     <!-- Tests -->
     <ItemGroup>
         <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.0.1" />

@@ -85,6 +85,24 @@ Console.WriteLine(diagram.CalculateDiagram());
 
 See [AutoDiagram](../../wiki/AutoDiagram) for more options and flowchart generation.
 
+## Image Export (PNG / SVG)
+
+Export entity-relationship and class diagrams to PNG or SVG images with the `MermaidSharp.Rendering` package.
+The rendering is done natively in .NET (Microsoft Automatic Graph Layout + SkiaSharp): no browser, Node.js or
+network access is needed.
+
+```csharp
+using MermaidSharp.Rendering;
+using MermaidSharp.Rendering.Options;
+
+diagram.SavePng("diagram.png");
+byte[] png = diagram.ToPng(new RenderOptions { Scale = 1 });
+string svg = diagram.ToSvg();
+```
+
+The image follows the Mermaid default theme but is not a pixel-perfect copy of the mermaid.js output.
+See [the package README](src/MermaidSharp.Rendering/README.md) for the options and the supported diagrams.
+
 ## Wiki & Documentation
 
 - [Getting Started](../../wiki/Getting-Started) — Prerequisites, installation, build instructions

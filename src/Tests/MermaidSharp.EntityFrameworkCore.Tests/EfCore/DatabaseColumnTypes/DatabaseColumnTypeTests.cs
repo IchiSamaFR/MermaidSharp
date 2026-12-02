@@ -108,7 +108,7 @@ namespace MermaidSharp.EntityFrameworkCore.Tests.EfCore.DatabaseColumnTypes
             var expected = @"erDiagram
     Product {
         int_unsigned Id PK
-        timestamp_with_time_zone CreatedAt
+        timestamp_with_time_zone(6) CreatedAt
         tinyint(1) IsActive
         varchar(50) Name
         decimal(10,2) Price
@@ -116,6 +116,73 @@ namespace MermaidSharp.EntityFrameworkCore.Tests.EfCore.DatabaseColumnTypes
 
             // Act
             var result = context.ToMermaidEntityDiagram(options).CalculateDiagram();
+
+            // Assert
+            Assert.AreEqual(expected, result);
+        }
+
+        [TestMethod]
+        [DataRow(DatabaseProvider.MySql, "int", "varchar", "decimal", "varchar(50)", "decimal(10,2)")]
+        [DataRow(DatabaseProvider.Oracle, "NUMBER(10)", "NVARCHAR2", "DECIMAL", "NVARCHAR2(50)", "DECIMAL(10,2)")]
+        // Npgsql keeps a configured string type without its length.
+        [DataRow(
+            DatabaseProvider.PostgreSql, "integer", "character varying", "numeric",
+            "character_varying", "numeric(10,2)")]
+        [DataRow(DatabaseProvider.Sqlite, "INTEGER", "TEXT", "TEXT", "TEXT", "TEXT")]
+        [DataRow(DatabaseProvider.SqlServer, "int", "nvarchar", "decimal", "nvarchar(50)", "decimal(10,2)")]
+        public void GenerateDiagram_WritesColumnTypeFacets_WhenFacetsAreConfiguredApartFromColumnType(
+            string provider, string expectedIdType, string stringColumnType, string decimalColumnType,
+            string expectedStringType, string expectedDecimalType)
+        {
+            // Arrange
+            using var context = new FacetedColumnTypeContextMock(
+                DatabaseProvider.CreateOptions<FacetedColumnTypeContextMock>(provider),
+                stringColumnType,
+                decimalColumnType);
+            var options = new EntityRelationshipDiagramOptions { UseDatabaseColumnTypes = true };
+            var expected = string.Format(@"erDiagram
+    Product {{
+        {0} Id PK
+        {1} Name
+        {2} Price
+    }}", expectedIdType, expectedStringType, expectedDecimalType);
+
+            // Act
+            var result = context.ToMermaidEntityDiagram(options).CalculateDiagram();
+
+            // Assert
+            Assert.AreEqual(expected, result);
+        }
+
+        [TestMethod]
+        public void GenerateDiagram_RemovesQuotedValues_WhenColumnTypeIsValueList()
+        {
+            // Arrange
+            using var context = new EnumColumnTypeContextMock(
+                DatabaseProvider.CreateOptions<EnumColumnTypeContextMock>(DatabaseProvider.MySql));
+            var options = new EntityRelationshipDiagramOptions { UseDatabaseColumnTypes = true };
+            var expected = @"erDiagram
+    Product {
+        int Id PK
+        enum Name
+    }";
+
+            // Act
+            var result = context.ToMermaidEntityDiagram(options).CalculateDiagram();
+
+            // Assert
+            Assert.AreEqual(expected, result);
+        }
+
+        [TestMethod]
+        [DataRow("enum('a)b','c')", "enum")]
+        [DataRow("set('a\\'b)','c')", "set")]
+        [DataRow("enum('a''b)','c')", "enum")]
+        public void Normalize_RemovesQuotedValues_WhenValuesContainParenthesesOrEscapedQuotes(
+            string columnType, string expected)
+        {
+            // Act
+            var result = DatabaseColumnType.Normalize(columnType);
 
             // Assert
             Assert.AreEqual(expected, result);
