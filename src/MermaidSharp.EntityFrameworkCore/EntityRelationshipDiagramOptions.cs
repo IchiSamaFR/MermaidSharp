@@ -62,5 +62,18 @@ namespace MermaidSharp.EntityFrameworkCore
         /// useful for visualizing relationship constraints or cascade effects. Set to <see langword="false"/> to omit
         /// delete behaviors from the generated diagram.</remarks>
         public bool IncludeLinkDeleteBehaviors { get; set; } = true;
+
+#if NET8_0_OR_GREATER
+        /// <summary>
+        /// Gets or sets a value indicating whether the database column types are written instead of the CLR types.
+        /// </summary>
+        /// <remarks>When set to <see langword="true"/>, each column shows the type of the database provider that
+        /// built the model, such as <c>nvarchar(max)</c> (SQL Server), <c>varchar(100)</c> (MySQL),
+        /// <c>character_varying(100)</c> (PostgreSQL) or <c>NUMBER(10)</c> (Oracle). The type configured with
+        /// <c>HasColumnType</c> wins over the provider mapping. Character set and collation clauses are removed and
+        /// spaces are replaced by underscores, since Mermaid types cannot contain spaces. Columns without a
+        /// relational type (for example with the in-memory provider) keep their CLR type name.</remarks>
+        public bool UseDatabaseColumnTypes { get; set; }
+#endif
     }
 }

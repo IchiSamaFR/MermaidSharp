@@ -1,20 +1,53 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
+    <!--
+        Mirrors MermaidSharp.EntityFrameworkCore: net48 runs the Entity Framework 6 tests (Ef6 folder),
+        net8.0 / net10.0 run the Entity Framework Core tests (EfCore folder),
+        including the database column type tests run on each database provider (EfCore/DatabaseColumnTypes).
+    -->
     <PropertyGroup>
-        <TargetFrameworks>net8.0;net10.0</TargetFrameworks>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
+        <TargetFrameworks>net48;net8.0;net10.0</TargetFrameworks>
         <IsTestProject>true</IsTestProject>
         <NoWarn>$(NoWarn);MSTEST0001;CS1591</NoWarn>
     </PropertyGroup>
 
+    <PropertyGroup Condition="'$(TargetFramework)' != 'net48'">
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
     <ItemGroup>
-        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+        <PackageReference Include="coverlet.collector">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="coverlet.msbuild">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
         <PackageReference Include="Microsoft.NET.Test.Sdk" />
         <PackageReference Include="MSTest.TestAdapter" />
         <PackageReference Include="MSTest.TestFramework" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(TargetFramework)' == 'net48'">
+        <PackageReference Include="Effort.EF6" />
+        <PackageReference Include="EntityFramework" />
+        <Compile Remove="EfCore\**" />
+    </ItemGroup>
+
+    <ItemGroup Condition="'$(TargetFramework)' != 'net48'">
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Sqlite" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" />
+        <PackageReference Include="MySql.EntityFrameworkCore" />
+        <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+        <PackageReference Include="Oracle.EntityFrameworkCore" />
+        <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" />
+        <PackageReference Include="System.Security.Cryptography.Pkcs" />
+        <Compile Remove="Ef6\**" />
     </ItemGroup>
 
     <ItemGroup>

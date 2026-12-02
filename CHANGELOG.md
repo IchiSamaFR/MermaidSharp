@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+- `EntityRelationshipDiagramOptions.UseDatabaseColumnTypes` (EF Core): entity relationship diagrams show the database column types of any relational provider (SQL Server, MySQL, PostgreSQL, Oracle, SQLite, ...).
 - .NET 10 target framework for all libraries (EF Core 10 dependency on `net10.0`).
 - `GitGraph.CurrentBranch` property.
 - MIT `LICENSE` file, `CHANGELOG.md`, `.editorconfig` and `.gitattributes`.
@@ -20,11 +21,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Labels with special characters are quoted and escaped; YAML values and titles are escaped.
 - Configuration collections are written as a single YAML sequence; empty strings are skipped.
 - Samples target .NET 10; template pages (Counter, Weather, Privacy) removed.
-- Samples show a shared catalog (`MermaidSharp.Samples`) covering every diagram type and AutoDiagram, checked by `MermaidSharp.Samples.Tests`.
+- Samples show a shared catalog (`MermaidSharp.Samples`) covering every diagram type and AutoDiagram.
 - NuGet package versions are managed centrally in `src/Directory.Packages.props`.
 - Configuration and theme variable serialization share a single implementation.
+- Entity Framework 6 and Entity Framework Core tests merged into a single multi-target `MermaidSharp.EntityFrameworkCore.Tests` project; `MermaidSharp.Samples.Tests` removed.
 
 ### Fixed
+- Entity Framework 6: relationships without cascade delete are written as `NoAction` instead of `Cascade`.
+- AutoDiagram: an assembly given twice is written once in class diagrams and flowcharts.
 - Flowchart invisible links are written as `~~~` without an arrow head or label (Mermaid rejected `~~~>`).
 - GitGraph: duplicate commit ids and branches are rejected, self-merges and invalid cherry-picks are rejected, merge cherry-pick parent resolution.
 - Flowchart: `linkStyle` index now counts every link in declaration order.

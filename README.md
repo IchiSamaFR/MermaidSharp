@@ -60,6 +60,17 @@ var diagram = myDbContext.ToMermaidEntityDiagram();
 Console.WriteLine(diagram.CalculateDiagram());
 ```
 
+To write the database column types (`nvarchar(50)`, `varchar(100)`, `character_varying(50)`, `NUMBER(10)`, ...)
+instead of the CLR types (EF Core only), enable `UseDatabaseColumnTypes`:
+
+```csharp
+var options = new EntityRelationshipDiagramOptions { UseDatabaseColumnTypes = true };
+var diagram = myDbContext.ToMermaidEntityDiagram(options);
+```
+
+The types come from the database provider of your `DbContext` (SQL Server, MySQL, PostgreSQL, Oracle, SQLite, ...),
+so no extra package and no database connection are needed.
+
 See [EntityFramework-Integration](../../wiki/EntityFramework-Integration) for options and details.
 
 ## AutoDiagram (Reflection)

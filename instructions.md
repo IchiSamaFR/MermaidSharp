@@ -278,9 +278,7 @@ dotnet test src/MermaidSharp.sln
     │   │   ├── MermaidSharp.Tests/                       # Core library tests
     │   │   ├── MermaidSharp.AutoDiagram.Tests/           # AutoDiagram tests
     │   │   ├── MermaidSharp.AutoDiagram.Tests.Models/    # Models used by AutoDiagram tests
-    │   │   ├── MermaidSharp.EntityFramework.Tests/       # Entity Framework 6 tests (net48)
-    │   │   ├── MermaidSharp.EntityFrameworkCore.Tests/   # Entity Framework Core tests (net8.0 / net10.0)
-    │   │   └── MermaidSharp.Samples.Tests/               # Generic checks run on every sample diagram (net10.0)
+    │   │   └── MermaidSharp.EntityFrameworkCore.Tests/   # EF6 (net48, Ef6/) and EF Core (net8.0 / net10.0, EfCore/) tests
     │   ├── Directory.Build.props                         # Shared package metadata and version
     │   ├── Directory.Packages.props                      # Central NuGet package versions
     │   └── MermaidSharp.sln                              # Solution file
