@@ -47,7 +47,9 @@ namespace MermaidSharp.AutoDiagram.Diagrams
                 options = new ClassDiagramOptions();
 
             var diagram = new ClassDiagram();
+            // The same assembly given twice is written once.
             var classNamespaces = assemblies
+                .Distinct()
                 .Select(a => BuildClassAssemblyContext(a, options))
                 .OrderBy(c => c.Name)
                 .ToList();

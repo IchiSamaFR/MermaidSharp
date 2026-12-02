@@ -98,13 +98,13 @@ namespace MermaidSharp.EntityFrameworkCore.Tests.Ef6
         String LastName ""The last name of the teacher.""
     }
     Assignment }|--|| Course : ""CourseId (Cascade)""
-    Course }|--|| Teacher : ""TeacherId (Cascade)""
+    Course }|--|| Teacher : ""TeacherId (NoAction)""
     Enrollment }|--|| Course : ""CourseId (Cascade)""
     Enrollment }|--|| Student : ""StudentId (Cascade)""
-    SchoolClass }|--|| Teacher : ""TeacherId (Cascade)""
-    Student }|--|| SchoolClass : ""SchoolClassId (Cascade)""
+    SchoolClass }|--|| Teacher : ""TeacherId (NoAction)""
+    Student }|--|| SchoolClass : ""SchoolClassId (NoAction)""
     Submission }|--|| Assignment : ""AssignmentId (Cascade)""
-    Submission }|--|| Student : ""StudentId (Cascade)""";
+    Submission }|--|| Student : ""StudentId (NoAction)""";
 
             // Act
             var result = diagram.CalculateDiagram();
@@ -133,13 +133,13 @@ namespace MermaidSharp.EntityFrameworkCore.Tests.Ef6
     Submission
     Teacher
     Assignment }|--|| Course : ""CourseId (Cascade)""
-    Course }|--|| Teacher : ""TeacherId (Cascade)""
+    Course }|--|| Teacher : ""TeacherId (NoAction)""
     Enrollment }|--|| Course : ""CourseId (Cascade)""
     Enrollment }|--|| Student : ""StudentId (Cascade)""
-    SchoolClass }|--|| Teacher : ""TeacherId (Cascade)""
-    Student }|--|| SchoolClass : ""SchoolClassId (Cascade)""
+    SchoolClass }|--|| Teacher : ""TeacherId (NoAction)""
+    Student }|--|| SchoolClass : ""SchoolClassId (NoAction)""
     Submission }|--|| Assignment : ""AssignmentId (Cascade)""
-    Submission }|--|| Student : ""StudentId (Cascade)""";
+    Submission }|--|| Student : ""StudentId (NoAction)""";
 
             // Act
             var diagram = context.ToMermaidEntityDiagram(diagramOptions);
@@ -209,13 +209,13 @@ namespace MermaidSharp.EntityFrameworkCore.Tests.Ef6
         String LastName ""The last name of the teacher.""
     }
     Assignment }|--|| Course : ""CourseId (Cascade)""
-    Course }|--|| Teacher : ""TeacherId (Cascade)""
+    Course }|--|| Teacher : ""TeacherId (NoAction)""
     Enrollment }|--|| Course : ""CourseId (Cascade)""
     Enrollment }|--|| Student : ""StudentId (Cascade)""
-    SchoolClass }|--|| Teacher : ""TeacherId (Cascade)""
-    Student }|--|| SchoolClass : ""SchoolClassId (Cascade)""
+    SchoolClass }|--|| Teacher : ""TeacherId (NoAction)""
+    Student }|--|| SchoolClass : ""SchoolClassId (NoAction)""
     Submission }|--|| Assignment : ""AssignmentId (Cascade)""
-    Submission }|--|| Student : ""StudentId (Cascade)""";
+    Submission }|--|| Student : ""StudentId (NoAction)""";
 
             // Act
             var diagram = context.ToMermaidEntityDiagram(diagramOptions);
@@ -267,13 +267,13 @@ namespace MermaidSharp.EntityFrameworkCore.Tests.Ef6
         Int32 Id PK ""The unique identifier for the teacher.""
     }
     Assignment }|--|| Course : ""CourseId (Cascade)""
-    Course }|--|| Teacher : ""TeacherId (Cascade)""
+    Course }|--|| Teacher : ""TeacherId (NoAction)""
     Enrollment }|--|| Course : ""CourseId (Cascade)""
     Enrollment }|--|| Student : ""StudentId (Cascade)""
-    SchoolClass }|--|| Teacher : ""TeacherId (Cascade)""
-    Student }|--|| SchoolClass : ""SchoolClassId (Cascade)""
+    SchoolClass }|--|| Teacher : ""TeacherId (NoAction)""
+    Student }|--|| SchoolClass : ""SchoolClassId (NoAction)""
     Submission }|--|| Assignment : ""AssignmentId (Cascade)""
-    Submission }|--|| Student : ""StudentId (Cascade)""";
+    Submission }|--|| Student : ""StudentId (NoAction)""";
 
             // Act
             var diagram = context.ToMermaidEntityDiagram(diagramOptions);
@@ -343,13 +343,13 @@ namespace MermaidSharp.EntityFrameworkCore.Tests.Ef6
         String LastName
     }
     Assignment }|--|| Course : ""CourseId (Cascade)""
-    Course }|--|| Teacher : ""TeacherId (Cascade)""
+    Course }|--|| Teacher : ""TeacherId (NoAction)""
     Enrollment }|--|| Course : ""CourseId (Cascade)""
     Enrollment }|--|| Student : ""StudentId (Cascade)""
-    SchoolClass }|--|| Teacher : ""TeacherId (Cascade)""
-    Student }|--|| SchoolClass : ""SchoolClassId (Cascade)""
+    SchoolClass }|--|| Teacher : ""TeacherId (NoAction)""
+    Student }|--|| SchoolClass : ""SchoolClassId (NoAction)""
     Submission }|--|| Assignment : ""AssignmentId (Cascade)""
-    Submission }|--|| Student : ""StudentId (Cascade)""";
+    Submission }|--|| Student : ""StudentId (NoAction)""";
 
             // Act
             var diagram = context.ToMermaidEntityDiagram(diagramOptions);
@@ -487,13 +487,13 @@ namespace MermaidSharp.EntityFrameworkCore.Tests.Ef6
         String LastName ""The last name of the teacher.""
     }
     Assignment }|--|| Course : "" (Cascade)""
-    Course }|--|| Teacher : "" (Cascade)""
+    Course }|--|| Teacher : "" (NoAction)""
     Enrollment }|--|| Course : "" (Cascade)""
     Enrollment }|--|| Student : "" (Cascade)""
-    SchoolClass }|--|| Teacher : "" (Cascade)""
-    Student }|--|| SchoolClass : "" (Cascade)""
+    SchoolClass }|--|| Teacher : "" (NoAction)""
+    Student }|--|| SchoolClass : "" (NoAction)""
     Submission }|--|| Assignment : "" (Cascade)""
-    Submission }|--|| Student : "" (Cascade)""";
+    Submission }|--|| Student : "" (NoAction)""";
 
             // Act
             var diagram = context.ToMermaidEntityDiagram(diagramOptions);

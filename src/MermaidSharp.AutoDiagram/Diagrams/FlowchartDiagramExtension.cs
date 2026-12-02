@@ -37,13 +37,16 @@ namespace MermaidSharp.AutoDiagram.Diagrams
                 flowchartDiagram.SubGraphs.Add(subgraph);
             }
 
-            var nodes = assemblies
+            // The same assembly given twice is written once.
+            var distinctAssemblies = assemblies.Distinct().ToList();
+
+            var nodes = distinctAssemblies
                 .Select(t => new FlowNode(t.GetName().Name, t.GetName().Name))
                 .ToList();
             nodesContent.AddRange(nodes);
 
             var links = new List<FlowLink>();
-            foreach (var assembly in assemblies)
+            foreach (var assembly in distinctAssemblies)
             {
                 var referencedAssemblies = assembly.GetReferencedAssemblies();
                 links.AddRange(referencedAssemblies

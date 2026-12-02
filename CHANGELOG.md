@@ -27,6 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Entity Framework 6 and Entity Framework Core tests merged into a single multi-target `MermaidSharp.EntityFrameworkCore.Tests` project; `MermaidSharp.Samples.Tests` removed.
 
 ### Fixed
+- Entity Framework 6: relationships without cascade delete are written as `NoAction` instead of `Cascade`.
+- AutoDiagram: an assembly given twice is written once in class diagrams and flowcharts.
 - Flowchart invisible links are written as `~~~` without an arrow head or label (Mermaid rejected `~~~>`).
 - GitGraph: duplicate commit ids and branches are rejected, self-merges and invalid cherry-picks are rejected, merge cherry-pick parent resolution.
 - Flowchart: `linkStyle` index now counts every link in declaration order.

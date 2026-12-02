@@ -85,7 +85,10 @@ namespace MermaidSharp.EntityFrameworkCore.Contexts
                 }
 
                 ForeignKeyName = property.Name;
-                DeleteBehavior = Enums.DeleteBehavior.Cascade; // EF6 ne gère pas explicitement le delete behavior
+                // EF6 stores the delete action on the principal end: Cascade, or None (a NO ACTION constraint).
+                DeleteBehavior = navigation.ToEndMember.DeleteBehavior == OperationAction.Cascade
+                    ? Enums.DeleteBehavior.Cascade
+                    : Enums.DeleteBehavior.NoAction;
             }
 
         }

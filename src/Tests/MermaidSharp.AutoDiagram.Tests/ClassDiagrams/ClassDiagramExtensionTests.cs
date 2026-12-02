@@ -212,5 +212,19 @@ namespace MermaidSharp.AutoDiagram.Tests.ClassDiagrams
             StringAssert.Contains(result, "IContactable..|>Manager : Interface");
             StringAssert.Contains(result, "Person<|--Employee : Inherited");
         }
+
+        [TestMethod]
+        public void ToMermaidClassDiagram_WritesAssemblyOnce_WhenAssemblyIsGivenTwice()
+        {
+            // Arrange
+            var assembly = typeof(Employee).Assembly;
+            var expected = new[] { assembly }.ToMermaidClassDiagram().CalculateDiagram();
+
+            // Act
+            var result = new[] { assembly, assembly }.ToMermaidClassDiagram().CalculateDiagram();
+
+            // Assert
+            Assert.AreEqual(expected, result);
+        }
     }
 }

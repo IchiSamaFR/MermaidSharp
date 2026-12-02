@@ -25,5 +25,19 @@ namespace MermaidSharp.AutoDiagram.Tests.Flowcharts
             StringAssert.Contains(result, "MermaidSharp.AutoDiagram.Tests-->MermaidSharp.AutoDiagram");
             StringAssert.Contains(result, "MermaidSharp.AutoDiagram-->MermaidSharp");
         }
+
+        [TestMethod]
+        public void ToMermaidFlowchartDiagram_WritesAssemblyOnce_WhenAssemblyIsGivenTwice()
+        {
+            // Arrange
+            var assembly = typeof(FlowchartExtensionTests).Assembly;
+            var expected = new[] { assembly }.ToMermaidFlowchartDiagram().CalculateDiagram();
+
+            // Act
+            var result = new[] { assembly, assembly }.ToMermaidFlowchartDiagram().CalculateDiagram();
+
+            // Assert
+            Assert.AreEqual(expected, result);
+        }
     }
 }
