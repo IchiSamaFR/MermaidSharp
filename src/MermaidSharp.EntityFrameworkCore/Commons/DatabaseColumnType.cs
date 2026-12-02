@@ -17,8 +17,9 @@ namespace MermaidSharp.EntityFrameworkCore.Contexts
             RegexOptions.IgnoreCase | RegexOptions.CultureInvariant);
 
         // Value lists such as MySQL enum('a','b') or set('a','b'): Mermaid does not accept quoted values.
+        // At least one quoted value is required, so that facets such as (50) or (10,2) are kept.
         private static readonly Regex QuotedValueList = new Regex(
-            @"\s*\((?:'(?:''|\\.|[^'\\])*'|""(?:""""|\\.|[^""\\])*""|[^()'""])*\)",
+            @"\s*\((?:[^()'""]*(?:'(?:''|\\.|[^'\\])*'|""(?:""""|\\.|[^""\\])*""))+[^()'""]*\)",
             RegexOptions.CultureInvariant);
 
         private static readonly Regex Whitespace = new Regex(@"\s+", RegexOptions.CultureInvariant);
