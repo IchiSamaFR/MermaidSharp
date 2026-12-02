@@ -90,7 +90,7 @@ namespace MermaidSharp.AutoDiagram.Tests.ClassDiagrams
 
             // Assert
             Assert.IsNotNull(result);
-            StringAssert.Contains(result, "namespace MermaidSharp.AutoDiagram.Tests.Models {");
+            StringAssert.Contains(result, "namespace MermaidSharp.AutoDiagram.Tests {");
             StringAssert.Contains(result, "class Employee {");
             StringAssert.Contains(result, "class Manager {");
             StringAssert.Contains(result, "class Person {");
@@ -152,7 +152,7 @@ namespace MermaidSharp.AutoDiagram.Tests.ClassDiagrams
 
             // Assert
             Assert.IsNotNull(result);
-            StringAssert.Contains(result, "namespace MermaidSharp.AutoDiagram.Tests.Models {");
+            StringAssert.Contains(result, "namespace MermaidSharp.AutoDiagram.Tests {");
             StringAssert.Contains(result, "class Department~T~ {");
             StringAssert.Contains(result, "+List~T~ Members");
             StringAssert.Contains(result, "+String Name");
@@ -201,7 +201,7 @@ namespace MermaidSharp.AutoDiagram.Tests.ClassDiagrams
 
             // Assert
             Assert.IsNotNull(result);
-            StringAssert.Contains(result, "namespace MermaidSharp.AutoDiagram.Tests.Models {");
+            StringAssert.Contains(result, "namespace MermaidSharp.AutoDiagram.Tests {");
             StringAssert.Contains(result, "class Department~T~");
             StringAssert.Contains(result, "class Employee");
             StringAssert.Contains(result, "class IContactable");

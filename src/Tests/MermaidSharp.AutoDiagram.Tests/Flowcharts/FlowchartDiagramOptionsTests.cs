@@ -1,6 +1,5 @@
 using MermaidSharp.AutoDiagram.Diagrams;
 using MermaidSharp.AutoDiagram.Options;
-using MermaidSharp.AutoDiagram.Tests.Models;
 using Microsoft.VisualStudio.TestTools.UnitTesting;
 using System;
 using System.Collections.Generic;
@@ -17,7 +16,7 @@ namespace MermaidSharp.AutoDiagram.Tests.Flowcharts
         private static readonly Assembly[] Assemblies =
         {
             typeof(FlowchartDiagramOptionsTests).Assembly,
-            typeof(Person).Assembly
+            typeof(FlowchartDiagramExtension).Assembly
         };
 
         [TestMethod]
@@ -31,7 +30,7 @@ namespace MermaidSharp.AutoDiagram.Tests.Flowcharts
 
             // Assert
             Assert.IsFalse(result.Contains("subgraph"), result);
-            StringAssert.Contains(result, "MermaidSharp.AutoDiagram.Tests.Models[MermaidSharp.AutoDiagram.Tests.Models]");
+            StringAssert.Contains(result, "MermaidSharp.AutoDiagram[MermaidSharp.AutoDiagram]");
         }
 
         [TestMethod]
